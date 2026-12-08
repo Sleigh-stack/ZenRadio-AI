@@ -1,0 +1,651 @@
+/* ============================================================
+   ZENRADIO-AI · VIBRANCY LAYER
+   Colorful accents on top of the dark-glass base: gradient
+   buttons, hue-cycled chips, colored icon moments, richer
+   hover glows, and the provider brand pills. Purely additive —
+   removing this file restores the original restrained look.
+   ============================================================ */
+
+:root {
+  /* Vibrant accents (pair with --gold) */
+  --vib-coral: #ff6a5e;
+  --vib-violet: #a78bfa;
+  --vib-cyan: #4dd0e1;
+  --vib-lime: #a3e635;
+  --vib-pink: #f472b6;
+  --vib-amber: #fbbf24;
+
+  --vib-grad: linear-gradient(120deg, #ff8a5c, #f472b6, #a78bfa, #4dd0e1);
+  --vib-grad-soft: linear-gradient(120deg,
+    rgba(255, 138, 92, 0.16),
+    rgba(244, 114, 182, 0.13),
+    rgba(167, 139, 250, 0.14),
+    rgba(77, 208, 225, 0.15));
+}
+
+/* ————— Primary buttons: warm-to-cool gradient ————— */
+.ghost-btn.primary,
+.play-btn.gold,
+button.primary {
+  background: linear-gradient(135deg, rgba(255, 138, 92, 0.9), rgba(244, 114, 182, 0.85) 55%, rgba(167, 139, 250, 0.9));
+  color: #16070f;
+  border: 0;
+  box-shadow: 0 8px 30px -10px rgba(244, 114, 182, 0.55);
+}
+
+.ghost-btn.primary:hover,
+button.primary:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 12px 36px -10px rgba(167, 139, 250, 0.6);
+}
+
+/* ————— Chips: each one carries a hue ————— */
+.chip {
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: border-color 0.25s, color 0.25s, transform 0.25s, box-shadow 0.25s;
+}
+
+.chip:nth-child(6n + 1):hover { border-color: var(--vib-coral); color: var(--vib-coral); box-shadow: 0 4px 18px -6px rgba(255, 106, 94, 0.5); }
+.chip:nth-child(6n + 2):hover { border-color: var(--vib-pink); color: var(--vib-pink); box-shadow: 0 4px 18px -6px rgba(244, 114, 182, 0.5); }
+.chip:nth-child(6n + 3):hover { border-color: var(--vib-violet); color: var(--vib-violet); box-shadow: 0 4px 18px -6px rgba(167, 139, 250, 0.5); }
+.chip:nth-child(6n + 4):hover { border-color: var(--vib-cyan); color: var(--vib-cyan); box-shadow: 0 4px 18px -6px rgba(77, 208, 225, 0.5); }
+.chip:nth-child(6n + 5):hover { border-color: var(--vib-amber); color: var(--vib-amber); box-shadow: 0 4px 18px -6px rgba(251, 191, 36, 0.5); }
+.chip:nth-child(6n + 6):hover { border-color: var(--vib-lime); color: var(--vib-lime); box-shadow: 0 4px 18px -6px rgba(163, 230, 53, 0.45); }
+
+/* ————— Moods / station cards: breathing multi-color edge ————— */
+.mood-card,
+.station-card {
+  position: relative;
+}
+.mood-card::after,
+.station-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--vib-grad);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.35s;
+  pointer-events: none;
+}
+.mood-card:hover::after,
+.station-card:hover::after {
+  opacity: 0.55;
+}
+
+/* ————— Sidebar nav links: colored hover icons ————— */
+.sidebar a:hover .icon,
+.sidebar button:hover svg {
+  color: var(--vib-violet);
+}
+
+/* ————— Section dividers get a soft rainbow underline ————— */
+.section-divider span,
+.section-head::after {
+  background: var(--vib-grad);
+  -webkit-background-clip: text;
+}
+
+/* ————— Toast icon accents ————— */
+.toast .icon.sparkle { color: var(--vib-pink); }
+.toast .icon.info { color: var(--vib-cyan); }
+.toast .icon.alert { color: var(--vib-coral); }
+
+/* ————— Provider pills (colored brand moments) ————— */
+.provider-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font: 500 10.5px/1 var(--font-sans, Inter, sans-serif);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+  opacity: 0.9;
+}
+.provider-pill.shz,
+.provider-pill.shazam { border-color: rgba(0, 137, 207, 0.45); background: rgba(0, 137, 207, 0.1); color: #7dd3fc; }
+.provider-pill.audd,
+.provider-pill.acr,
+.provider-pill.acrcloud { border-color: rgba(255, 90, 60, 0.45); background: rgba(255, 90, 60, 0.1); color: #ffb3a1; }
+.provider-pill.acr,
+.provider-pill.acrcloud.pill { border-color: rgba(45, 127, 249, 0.5); background: rgba(45, 127, 249, 0.1); color: #93c5fd; }
+.provider-pill:not(.on) { opacity: 0.38; filter: grayscale(0.9); }
+
+/* ————— Provider badge promo row ————— */
+.provider-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.provider-badge-row .t-label { letter-spacing: 0.2em; }
+
+/* ————— Identify footer layout ————— */
+.identify-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.provider-strip {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ————— Colored status ring on identify listen ————— */
+.identify-ring .ring-fill { stroke: url(#identify-grad); }
+.identify-ring { filter: drop-shadow(0 0 6px rgba(77, 208, 225, 0.4)); }
+
+/* ————— Track/current card accent: subtle living border ————— */
+.current-card {
+  box-shadow:
+    0 0 0 1px rgba(244, 114, 182, 0.35),
+    0 6px 26px -10px rgba(167, 139, 250, 0.4);
+}
+
+/* ————— Hero panel tint ————— */
+.hero-art-panel {
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08) inset,
+    0 30px 70px -30px rgba(0, 0, 0, 0.7),
+    0 0 90px -35px rgba(167, 139, 250, 0.5);
+}
+
+/* ============================================================
+   STATION TILES · LIVELY PASS
+   Each card derives --hue (set from JS on the wrapper) into a
+   colored halo behind the logo, tinted tag pills, and a hover
+   glow that matches the station's own accent.
+   ============================================================ */
+
+.radio-card {
+  --hue: 260;
+  --sat: 70%;
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(160deg, hsla(var(--hue), var(--sat), 60%, 0.09), transparent 42%),
+    rgba(255, 255, 255, 0.03);
+}
+
+/* Aurora sheen that appears on hover, colored by the card hue */
+.radio-card::before {
+  content: '';
+  position: absolute;
+  inset: -40%;
+  background:
+    radial-gradient(38% 46% at 24% 30%, hsla(var(--hue), 85%, 62%, 0.16), transparent 68%),
+    radial-gradient(34% 40% at 78% 72%, hsla(calc(var(--hue) + 65), 80%, 58%, 0.13), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.5s var(--ease-glass), transform 0.7s var(--ease-glass);
+  transform: scale(0.9) rotate(6deg);
+  pointer-events: none;
+}
+.radio-card:hover::before {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+/* Guilloche border tint like the mood cards, but derived from --hue */
+.radio-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg,
+    hsla(var(--hue), 80%, 65%, 0.55),
+    transparent 30%, transparent 70%,
+    hsla(calc(var(--hue) + 65), 75%, 60%, 0.45));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.22;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+.radio-card:hover::after { opacity: 0.65; }
+.radio-card.is-active::after { opacity: 0.85; }
+
+/* Logo: colored ring + halo, glows on hover */
+.radio-card .radio-card-logo {
+  position: relative;
+}
+.radio-card .radio-card-logo > * {
+  box-shadow:
+    0 0 0 1.5px hsla(var(--hue), 75%, 62%, 0.5),
+    0 6px 20px -6px hsla(var(--hue), 80%, 50%, 0.45),
+    0 12px 30px -12px rgba(0, 0, 0, 0.5);
+}
+.radio-card:hover .radio-card-logo > * {
+  box-shadow:
+    0 0 0 1.5px hsla(var(--hue), 85%, 68%, 0.85),
+    0 8px 26px -6px hsla(var(--hue), 85%, 58%, 0.6),
+    0 16px 40px -14px rgba(0, 0, 0, 0.6);
+}
+
+/* Active card gets a colored aura instead of flat gold */
+.radio-card.is-active {
+  box-shadow:
+    0 0 0 1px hsla(var(--hue), 70%, 60%, 0.4) inset,
+    0 18px 44px -18px hsla(var(--hue), 75%, 45%, 0.35);
+}
+
+/* Name color follows the hue on hover, delightfully */
+.radio-card:hover .radio-card-name {
+  color: hsl(var(--hue), 90%, 80%);
+}
+
+/* Tag pills get per-pill hues cycling through the palette */
+.radio-card .tag-pill:nth-child(1),
+.radio-card-tags .tag-pill:nth-child(1) {
+  color: hsl(calc(var(--hue)), 75%, 72%);
+  background: hsla(var(--hue), 75%, 55%, 0.12);
+  box-shadow: 0 0 0 1px hsla(var(--hue), 75%, 60%, 0.25) inset;
+}
+.radio-card .tag-pill:nth-child(2),
+.radio-card-tags .tag-pill:nth-child(2) {
+  color: hsl(calc(var(--hue) + 55), 70%, 74%);
+  background: hsla(calc(var(--hue) + 55), 70%, 55%, 0.12);
+  box-shadow: 0 0 0 1px hsla(calc(var(--hue) + 55), 70%, 60%, 0.25) inset;
+}
+.radio-card .tag-pill.quiet,
+.radio-card-tags .tag-pill.quiet {
+  color: var(--ink-faint);
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: none;
+}
+
+/* Station rows in lists get the same treatment, lighter */
+.station-row.radio {
+  --hue: 200;
+  transition: background 0.3s, box-shadow 0.3s;
+}
+.station-row.radio:hover {
+  background: linear-gradient(160deg, hsla(var(--hue), 70%, 60%, 0.08), transparent 50%), rgba(255, 255, 255, 0.03);
+  box-shadow: 0 6px 24px -10px hsla(var(--hue), 75%, 50%, 0.35);
+}
+.station-row.radio:hover .row-title {
+  color: hsl(var(--hue), 85%, 80%);
+}
+
+/* Category tiles on Explore: per-tile hue, gradient text, corner bloom */
+.category-tile {
+  --hue: 260;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.4s var(--ease-spring), border-color 0.3s, box-shadow 0.3s;
+}
+.category-tile::before {
+  content: '';
+  position: absolute;
+  inset: -55%;
+  background:
+    radial-gradient(40% 42% at 26% 24%, hsla(var(--hue), 80%, 60%, 0.18), transparent 66%),
+    radial-gradient(36% 40% at 80% 80%, hsla(calc(var(--hue) + 60), 75%, 56%, 0.14), transparent 70%);
+  animation: aurora-drift 16s ease-in-out infinite;
+  pointer-events: none;
+}
+.category-tile:hover {
+  border-color: hsla(var(--hue), 70%, 60%, 0.55);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px -12px hsla(var(--hue), 75%, 50%, 0.45);
+}
+.category-tile:hover::before { filter: saturate(1.3); }
+.category-tile .ct-label {
+  color: #f8e6c0;
+}
+.category-tile:hover .ct-label {
+  color: hsl(var(--hue), 85%, 72%);
+  text-shadow: 0 0 14px hsla(var(--hue), 85%, 62%, 0.5);
+}
+.category-tile .ct-sub {
+  color: hsla(var(--hue), 60%, 76%, 0.6);
+}
+
+/* ============================================================
+   DAZZLE PASS · living motion
+   ============================================================ */
+
+/* Idle aurora drift — tiles shimmer softly even untouched */
+@keyframes aurora-drift {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(3%, -4%, 0) scale(1.06) rotate(3deg); }
+  100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+.radio-card::before {
+  opacity: 0.45;
+  animation: aurora-drift 14s ease-in-out infinite;
+}
+.radio-card:hover::before {
+  animation-duration: 7s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .radio-card::before { animation: none; opacity: 0.3; }
+}
+
+/* Animated page headlines — SOLID color with a living rainbow beam.
+   Note: gradient background-clip:text proved invisible in some Chromium
+   compositing paths (text painted as transparent over animated children).
+   A solid gold paint + a beam glowunder is reliable and still vivid. */
+.t-hero, .page-hero h1 {
+  color: #f8e6c0;
+  text-shadow:
+    0 2px 26px rgba(251, 191, 36, 0.28),
+    0 1px 3px rgba(0, 0, 0, 0.55);
+  /* Give descenders (g, y, p) room they can't lose */
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+/* The rainbow itself: an animated beam ruled under the headline */
+.t-hero::after, .page-hero h1::after {
+  content: '';
+  display: block;
+  height: 3px;
+  margin-top: 10px;
+  border-radius: 3px;
+  background: linear-gradient(110deg, #f8e6c0 0%, #fbbf24 22%, #f472b6 46%, #a78bfa 68%, #4dd0e1 90%, #f8e6c0 100%);
+  background-size: 220% 100%;
+  animation: hero-slide 9s ease-in-out infinite alternate;
+  box-shadow: 0 0 14px rgba(244, 114, 182, 0.5);
+}
+@keyframes hero-slide {
+  from { background-position: 0% 50%; }
+  to   { background-position: 100% 50%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .t-hero::after, .page-hero h1::after { animation: none; background-position: 30% 50%; }
+}
+
+/* Now-playing station card: pulsing equalizer aura */
+@keyframes playing-aura {
+  0%, 100% { box-shadow: 0 0 0 1px hsla(var(--hue, 200), 80%, 62%, 0.5) inset, 0 0 34px -8px hsla(var(--hue, 200), 85%, 55%, 0.4); }
+  50%      { box-shadow: 0 0 0 1px hsla(var(--hue, 200), 90%, 68%, 0.75) inset, 0 0 54px -6px hsla(var(--hue, 200), 90%, 60%, 0.65); }
+}
+.radio-card.is-active {
+  animation: playing-aura 2.4s ease-in-out infinite;
+}
+
+/* Play buttons: colored glow ring matching the vibrancy palette */
+.play-btn {
+  transition: box-shadow 0.35s var(--ease-glass), transform 0.35s;
+}
+.play-btn:hover {
+  box-shadow:
+    0 0 0 6px rgba(255, 138, 92, 0.08),
+    0 10px 34px -8px rgba(244, 114, 182, 0.55),
+    0 4px 18px -4px rgba(77, 208, 225, 0.35);
+}
+
+/* Micro-player: rainbow sheen edge while music is live */
+.mini-player::before {
+  content: '';
+  position: absolute;
+  top: -1px; left: 8%; right: 8%;
+  height: 2px;
+  background: var(--vib-grad);
+  border-radius: 2px;
+  opacity: 0.5;
+  filter: blur(0.5px);
+  pointer-events: none;
+}
+
+/* Section headers: small energetic underline accent */
+.section-head {
+  position: relative;
+}
+.section-head::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 44px;
+  height: 2.5px;
+  border-radius: 2px;
+  background: var(--vib-grad);
+  opacity: 0.6;
+}
+
+/* Gradient text moments: "ON AIR" labels and LIVE badges */
+.station-live {
+  color: #ffd7a8;
+  text-shadow: 0 0 14px rgba(251, 191, 36, 0.45);
+}
+.live-pip i {
+  background: linear-gradient(135deg, #ff8a5c, #ff2e88);
+  box-shadow: 0 0 10px rgba(255, 46, 136, 0.8);
+}
+
+/* Mood cards: colored bloom that follows each mood's own palette vars */
+.mood-card .mood-bg {
+  background:
+    radial-gradient(80% 90% at 20% 15%, hsla(calc(var(--sc1, 120)), 70%, 60%, 0.5), transparent 60%),
+    radial-gradient(70% 80% at 85% 90%, hsla(calc(var(--sc2, 200)), 70%, 55%, 0.4), transparent 65%),
+    linear-gradient(150deg, rgba(255,255,255,0.06), transparent);
+}
+.mood-card:hover .mood-bg {
+  filter: saturate(1.35) brightness(1.12);
+}
+.mood-card .mood-content .t-h3 {
+  color: #fff;
+  text-shadow: 0 1px 12px hsla(calc(var(--sc1, 200)), 80%, 70%, 0.45);
+}
+
+/* ============================================================
+   POLISH ROUND 2
+   ============================================================ */
+
+/* ————— Identify celebration burst ————— */
+.identify-burst {
+  position: absolute;
+  top: 26px;
+  left: 30px;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+.identify-burst-particle {
+  position: absolute;
+  border-radius: 50%;
+  box-shadow: 0 0 8px 1px currentcolor;
+}
+.identify-burst-ring {
+  position: absolute;
+  top: 0; left: 0;
+  width: 46px; height: 46px;
+  margin: -23px 0 0 -23px;
+  border-radius: 50%;
+  border: 2px solid rgba(167, 139, 250, 0.8);
+  box-shadow: 0 0 24px rgba(77, 208, 225, 0.5);
+}
+
+/* ————— Colored loading shimmer ————— */
+@keyframes hue-shimmer {
+  0% { background-position: -220% 0; }
+  100% { background-position: 220% 0; }
+}
+.skeleton-card .shimmer {
+  background-image: linear-gradient(100deg,
+    rgba(255, 255, 255, 0.04) 28%,
+    rgba(255, 138, 92, 0.14) 44%,
+    rgba(167, 139, 250, 0.16) 52%,
+    rgba(77, 208, 225, 0.12) 58%,
+    rgba(255, 255, 255, 0.04) 74%);
+  background-size: 220% 100%;
+  animation: hue-shimmer 1.9s linear infinite;
+}
+
+/* ————— Vibrant scrollbar ————— */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.02); }
+::-webkit-scrollbar-thumb {
+  border-radius: 6px;
+  background: linear-gradient(180deg, rgba(255, 138, 92, 0.4), rgba(167, 139, 250, 0.4));
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(255, 138, 92, 0.65), rgba(77, 208, 225, 0.6));
+  background-clip: padding-box;
+}
+
+/* ————— Search bar: gradient ring focus ————— */
+.topbar-search:focus-within,
+.search-input:focus-within {
+  box-shadow:
+    0 0 0 1.5px rgba(167, 139, 250, 0.6),
+    0 0 26px -6px rgba(167, 139, 250, 0.45);
+}
+
+/* ————— Text selection color ————— */
+::selection { background: rgba(244, 114, 182, 0.35); color: #fff; }
+
+/* ————— Full player artwork: living aura ————— */
+.fp-artwork {
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.06) inset,
+    0 26px 60px -22px rgba(0, 0, 0, 0.65);
+  animation: artwork-breathe 5.5s ease-in-out infinite;
+}
+@keyframes artwork-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.012); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fp-artwork { animation: none; }
+}
+
+/* ============================================================
+   SMOOTHNESS & NAVIGATOR ROUND
+   ============================================================ */
+
+/* ————— Universal focus: visible, colored, never jarring ————— */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+[role='button']:focus-visible,
+[role='slider']:focus-visible {
+  outline: 2px solid rgba(167, 139, 250, 0.75);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/* ————— Nav items: per-item color identity + gradient rail ————— */
+.nav-item {
+  position: relative;
+  transition: color 0.3s var(--ease-glass), background 0.3s var(--ease-glass), padding-left 0.3s var(--ease-spring);
+}
+.nav-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 22%;
+  bottom: 22%;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--vib-grad);
+  opacity: 0;
+  transform: scaleY(0.4);
+  transition: opacity 0.35s var(--ease-glass), transform 0.4s var(--ease-spring);
+}
+.nav-item:hover {
+  color: var(--ink-hi);
+  padding-left: 4px;
+}
+.nav-item:hover svg { color: var(--vib-violet); }
+.nav-item.active {
+  background: linear-gradient(100deg, rgba(167, 139, 250, 0.13), rgba(77, 208, 225, 0.05) 70%, transparent);
+  color: var(--ink-hi);
+}
+.nav-item.active::before {
+  opacity: 1;
+  transform: scaleY(1);
+}
+.nav-item.active svg { color: var(--vib-violet); }
+
+/* ————— Brand mark: living gradient ring ————— */
+.brand-mark {
+  border-radius: 14px;
+  background: linear-gradient(150deg, rgba(255, 138, 92, 0.14), rgba(167, 139, 250, 0.16), rgba(77, 208, 225, 0.13));
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08) inset,
+    0 8px 24px -10px rgba(167, 139, 250, 0.5);
+  animation: brand-breathe 6s ease-in-out infinite;
+}
+@keyframes brand-breathe {
+  0%, 100% { box-shadow: 0 0 0 1px rgba(255,255,255,0.08) inset, 0 8px 24px -10px rgba(167, 139, 250, 0.5); }
+  50% { box-shadow: 0 0 0 1px rgba(255,255,255,0.12) inset, 0 10px 34px -8px rgba(77, 208, 225, 0.6); }
+}
+.brand-name span {
+  color: var(--vib-violet);
+  text-shadow: 0 0 12px rgba(167, 139, 250, 0.5);
+}
+.brand-sub {
+  color: rgba(228, 228, 224, 0.55);
+}
+
+/* ————— Saved station dots: hue identity ————— */
+.sidebar .nav-item[aria-label]:not([aria-label=''])::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: hsl(calc(var(--nav-hue, 200)), 70%, 66%);
+  box-shadow: 0 0 8px hsla(calc(var(--nav-hue, 200)), 75%, 60%, 0.8);
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+/* ————— Icon buttons: springy hover + press ————— */
+.icon-btn {
+  transition: transform 0.28s var(--ease-spring), color 0.25s, background 0.25s;
+}
+.icon-btn:hover { transform: translateY(-1.5px); }
+.icon-btn:active { transform: scale(0.9); }
+
+/* ————— Panels & sheets: softer, longer glass entrances ————— */
+.glass {
+  transition: box-shadow 0.5s var(--ease-glass);
+}
+
+/* Mini player: silky follow-through on expand hover */
+.mini-player {
+  transition: transform 0.45s var(--ease-spring), box-shadow 0.45s var(--ease-glass);
+}
+.mini-player:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.1) inset,
+    0 26px 60px -18px rgba(0, 0, 0, 0.66),
+    0 0 90px -32px rgba(var(--ambient), 0.55);
+}
+
+/* Command palette rows: hover color-wipe */
+.cmd-item, .cmd-row { position: relative; overflow: hidden; }
+.cmd-item::after, .cmd-row::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent, rgba(167, 139, 250, 0.09), rgba(77, 208, 225, 0.06), transparent);
+  transform: translateX(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+.cmd-item:hover::after, .cmd-row:hover::after {
+  animation: cmd-wipe 0.65s var(--ease-glass) forwards;
+}
+@keyframes cmd-wipe {
+  from { transform: translateX(-100%); opacity: 1; }
+  to { transform: translateX(100%); opacity: 0; }
+}
