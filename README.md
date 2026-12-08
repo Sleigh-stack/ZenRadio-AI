@@ -11,7 +11,7 @@ No audio files, no streams to buffer — every track is sequenced live in your b
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Vite](https://img.shields.io/badge/Vite-7-646cff?logo=vite&logoColor=white)](https://vite.dev)
 [![Web Audio](https://img.shields.io/badge/Web%20Audio-API-a78bfa)](https://developer.mozilla.org/docs/Web/API/Web_Audio_API)
-[![Deploy](https://img.shields.io/badge/deploy-static%20hosting-22d3ee)]()
+[![Build](https://img.shields.io/badge/build-vite%20production-22d3ee)](https://github.com/Sleigh-stack/ZenRadio-AI/actions/workflows/ci.yml)
 
 </div>
 
