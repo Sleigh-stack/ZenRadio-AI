@@ -6,7 +6,7 @@
 No audio files, no streams to buffer — every track is sequenced live in your browser.
 
 [![CI](https://github.com/Sleigh-stack/ZenRadio-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/Sleigh-stack/ZenRadio-AI/actions/workflows/ci.yml)
-[![License](https://img.shields.io/badge/license-not%20selected-6b7280.svg)](#license)
+[![License](https://img.shields.io/badge/license-MIT-3da639.svg)](LICENSE)
 [![React](https://img.shields.io/badge/React-19-61dafb?logo=react&logoColor=white)](https://react.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Vite](https://img.shields.io/badge/Vite-7-646cff?logo=vite&logoColor=white)](https://vite.dev)
@@ -306,8 +306,7 @@ branch/commit conventions, the typecheck gate, and the house style for the audio
 
 ## License
 
-No license has been chosen for this repository yet, so all rights are reserved by default. If you plan to
-reuse or contribute to the code, open an issue and a license can be selected explicitly.
+[MIT](LICENSE) © 2026 Vedant.
 
 ---
 
